@@ -7,6 +7,25 @@
 
 using namespace std;
 
+const string RESET = "\033[0m";
+const string BOLD = "\033[1m";
+
+string getPlanetColor(int index)
+{
+    switch (index)
+    {
+        case 0: return "\033[37m"; // Mercury - Grey
+        case 1: return "\033[33m"; // Venus - Yellow
+        case 2: return "\033[36m"; // Earth - Cyan
+        case 3: return "\033[31m"; // Mars - Red
+        case 4: return "\033[35m"; // Jupiter - Purple
+        case 5: return "\033[33m"; // Saturn - Gold
+        case 6: return "\033[34m"; // Uranus - Blue
+        case 7: return "\033[96m"; // Neptune - Light blue
+        default: return RESET;
+    }
+}
+
 // Displays the ASCII artwork of a planet
 void displayPlanetASCII(int index)
 {
@@ -34,10 +53,12 @@ void displayPlanetASCII(int index)
 
     string line;
 
+    string color = getPlanetColor(index);
+
     while (getline(file, line))
-    {
-        cout << line << endl;
-    }
+   {
+     cout << color << line << RESET << endl;
+   }
 
     file.close();
 }
@@ -45,23 +66,40 @@ void displayPlanetASCII(int index)
 // Displays planet information
 void displayPlanet(int index)
 {
-    cout << "\n====================================\n";
-    cout << "          " << planets[index].name << "\n";
-    cout << "====================================\n\n";
+    string color = getPlanetColor(index);
+
+    cout << "\n";
+    cout << color << BOLD;
+    cout << "========================================\n";
+    cout << "              " << planets[index].name << "\n";
+    cout << "========================================\n";
+    cout << RESET;
 
     displayPlanetASCII(index);
 
-    cout << "\n------------------------------------\n";
+    cout << "\n" << color;
+    cout << "----------------------------------------\n";
+    cout << BOLD << "             PLANET INFORMATION\n";
+    cout << "----------------------------------------\n" << RESET;
+
     cout << "Planet Type: " << planets[index].type << endl;
+
     cout << "Distance from Sun: "
-         << planets[index].distanceFromSun << " million km\n";
+         << planets[index].distanceFromSun
+         << " million km\n";
 
-    cout << "Diameter: " << planets[index].diameter << " km\n";
-    cout << "Number of Moons: " << planets[index].moons << endl;
+    cout << "Diameter: "
+         << planets[index].diameter << " km\n";
 
-    cout << "\n" << planets[index].description << endl;
+    cout << "Number of Moons: "
+         << planets[index].moons << endl;
 
-    cout << "====================================\n";
+    cout << "\n" << color;
+    cout << planets[index].description << RESET << endl;
+
+    cout << color;
+    cout << "========================================\n";
+    cout << RESET;
 }
 
 // Planet selection menu
